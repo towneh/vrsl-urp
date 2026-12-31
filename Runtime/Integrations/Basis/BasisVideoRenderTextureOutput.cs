@@ -191,6 +191,7 @@ namespace VRSL.URP.BasisIntegration
         {
             if (!ClearWhenNoFrame || cleared || destination == null) return;
             Graphics.Blit(Texture2D.blackTexture, destination);
+            Basis.Scripts.Common.BasisProtectedTextures.Unfollow(destination);
             cleared = true;
         }
 
@@ -248,7 +249,11 @@ namespace VRSL.URP.BasisIntegration
             {
                 // The grid left behind would otherwise keep its last frame, and its chain
                 // reads it the moment that layout is chosen again.
-                if (written != null && ClearWhenNoFrame) Graphics.Blit(Texture2D.blackTexture, written);
+                if (written != null && ClearWhenNoFrame)
+                {
+                    Graphics.Blit(Texture2D.blackTexture, written);
+                    Basis.Scripts.Common.BasisProtectedTextures.Unfollow(written);
+                }
                 written = destination;
                 cleared = false;
             }
@@ -279,6 +284,7 @@ namespace VRSL.URP.BasisIntegration
                 tl.y = 1f - tl.y;
             }
             BlitUVs(blitMat, src, destination, bl, br, tr, tl);
+            Basis.Scripts.Common.BasisProtectedTextures.Follow(src, destination);
             cleared = false;
         }
 
